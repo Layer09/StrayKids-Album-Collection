@@ -364,6 +364,7 @@ tbody th {
     box-sizing: border-box;
     padding: 5px 12px;
     overflow: hidden;
+    background-color: #4a4a4a;
 
     /* Même contour que les images d'albums */
     border: 1px solid #ccc;
@@ -375,7 +376,7 @@ tbody th {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 5px;
     width: 100%;
     min-height: 0;
     flex: 1;
