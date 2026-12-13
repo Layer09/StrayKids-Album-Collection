@@ -352,3 +352,42 @@ tbody th {
     background-color: #444;
     margin: 70px auto;
 }
+
+
+
+/* Rectangle dimension D */
+.album-D {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    box-sizing: border-box;
+    padding: 5px;
+    overflow: hidden;
+}
+
+/* Une ligne du rectangle D */
+.album-D-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+}
+
+/* Petite image D */
+.album-D-line img {
+    height: 90%;
+    max-width: 45%;
+    object-fit: contain;
+}
+
+/* Statut D */
+.album-D-line .image-placeholder {
+    visibility: visible;
+    flex: 1;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+}
