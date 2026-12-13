@@ -355,22 +355,27 @@ tbody th {
 
 
 
+
 /* Rectangle dimension D */
 .album-D {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: center;
     box-sizing: border-box;
-    padding: 5px;
+    padding: 5px 12px;
     overflow: hidden;
+
+    /* Même contour que les images d'albums */
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
 /* Une ligne du rectangle D */
 .album-D-line {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 5px;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     min-height: 0;
     flex: 1;
@@ -379,15 +384,17 @@ tbody th {
 /* Petite image D */
 .album-D-line img {
     height: 90%;
-    max-width: 45%;
+    width: 40%;
     object-fit: contain;
+    border: none;
+    border-radius: 0;
 }
 
 /* Statut D */
 .album-D-line .image-placeholder {
     visibility: visible;
-    flex: 1;
+    flex: 0 0 85px;
     font-size: 11px;
-    text-align: center;
+    text-align: left;
     white-space: nowrap;
 }
