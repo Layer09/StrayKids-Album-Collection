@@ -1,8 +1,9 @@
+
 fetch('./Albums.csv')
     .then(response => response.text())
     .then(data => {
         const lines = data.trim().split('\n');
-        lines.shift(); // retirer l'en-tête
+        lines.shift();
 
         const albums = {};
 
@@ -25,7 +26,7 @@ fetch('./Albums.csv')
                 albums[albumName].cover = path;
             }
 
-            if (dimension === 'A' || dimension === 'B') {
+            if (dimension === 'A' || dimension === 'B' || dimension === 'D') {
                 albums[albumName].images.push({
                     id,
                     path,
@@ -67,7 +68,65 @@ function renderAlbums(albums) {
         const imagesContainer = document.createElement('div');
         imagesContainer.className = 'album-images';
 
+        // Regrouper les images D par nom de version
+        const versionsD = {};
+
         album.images.forEach(imgData => {
+            if (imgData.dimension === 'D') {
+                if (!versionsD[imgData.nom]) {
+                    versionsD[imgData.nom] = [];
+                }
+                versionsD[imgData.nom].push(imgData);
+            }
+        });
+
+        // Afficher les images A, B et les groupes D
+        const versionsDAffichees = new Set();
+
+        album.images.forEach(imgData => {
+
+            // Dimension D
+            if (imgData.dimension === 'D') {
+                if (versionsDAffichees.has(imgData.nom)) return;
+                versionsDAffichees.add(imgData.nom);
+
+                const block = document.createElement('div');
+                block.className = 'album-image-block';
+
+                const name = document.createElement('div');
+                name.className = 'image-name';
+                name.textContent = imgData.nom;
+
+                const dRectangle = document.createElement('div');
+                dRectangle.className = 'image-A album-D';
+
+                versionsD[imgData.nom].forEach(dImg => {
+                    const line = document.createElement('div');
+                    line.className = 'album-D-line';
+
+                    const img = document.createElement('img');
+                    img.src = dImg.path;
+                    img.title = dImg.id;
+
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-placeholder';
+                    placeholder.textContent = '?';
+                    placeholder.style.visibility = 'hidden';
+
+                    line.appendChild(img);
+                    line.appendChild(placeholder);
+
+                    dRectangle.appendChild(line);
+                });
+
+                block.appendChild(name);
+                block.appendChild(dRectangle);
+                imagesContainer.appendChild(block);
+
+                return;
+            }
+
+            // Dimensions A et B (fonctionnement actuel)
             const block = document.createElement('div');
             block.className = 'album-image-block';
 

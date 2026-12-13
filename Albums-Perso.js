@@ -1,23 +1,21 @@
-// Récupérer le prénom depuis le nom de fichier
-const pageName = window.location.pathname.split("/").pop(); // ex: "Albums-Laurana.html"
-const prenom = pageName.match(/^Albums-(.+)\.html$/)[1];   // "Laurana"
-const csvFile = `./Albums-${prenom}.csv`;                        // "./Laurana.csv"
+const pageName = window.location.pathname.split("/").pop();
+const prenom = pageName.match(/^Albums-(.+)\.html$/)[1];
+const csvFile = `./Albums-${prenom}.csv`;
 
-// Charger Albums.csv et le CSV spécifique du prénom
-    Promise.all([
-        fetch('./Albums.csv').then(r => r.text()),
-        fetch(csvFile).then(r => r.text())
-    ])
-    .then(([albumsData, persoData]) => {
-        const albums = parseAlbumsCSV(albumsData);
-        const persoMap = parsePersoCSV(persoData);
+Promise.all([
+    fetch('./Albums.csv').then(r => r.text()),
+    fetch(csvFile).then(r => r.text())
+])
+.then(([albumsData, persoData]) => {
+    const albums = parseAlbumsCSV(albumsData);
+    const persoMap = parsePersoCSV(persoData);
 
-        renderAlbums(albums, persoMap);
-        updateObtainedAlbumCounter(albums, persoMap);
-    })
-    .catch(err => {
-        console.error("Erreur de chargement des CSV :", err);
-    });
+    renderAlbums(albums, persoMap);
+    updateObtainedAlbumCounter(albums, persoMap);
+})
+.catch(err => {
+    console.error("Erreur de chargement des CSV :", err);
+});
 
 // Parsing Albums.csv
 function parseAlbumsCSV(data) {
@@ -45,7 +43,7 @@ function parseAlbumsCSV(data) {
             albums[albumName].cover = path;
         }
 
-        if (dimension === 'A' || dimension === 'B') {
+        if (dimension === 'A' || dimension === 'B' || dimension === 'D') {
             albums[albumName].images.push({
                 id,
                 path,
@@ -67,7 +65,7 @@ function parsePersoCSV(data) {
 
     lines.forEach(line => {
         const values = line.split(',').map(v => v.trim());
-        map[values[0]] = values[1]; // "0" ou "1"
+        map[values[0]] = values[1];
     });
 
     return map;
@@ -101,7 +99,72 @@ function renderAlbums(albums, persoMap) {
         const imagesContainer = document.createElement('div');
         imagesContainer.className = 'album-images';
 
+        // Regrouper les images D par nom de version
+        const versionsD = {};
+
         album.images.forEach(imgData => {
+            if (imgData.dimension === 'D') {
+                if (!versionsD[imgData.nom]) {
+                    versionsD[imgData.nom] = [];
+                }
+                versionsD[imgData.nom].push(imgData);
+            }
+        });
+
+        const versionsDAffichees = new Set();
+
+        album.images.forEach(imgData => {
+
+            // Dimension D
+            if (imgData.dimension === 'D') {
+                if (versionsDAffichees.has(imgData.nom)) return;
+                versionsDAffichees.add(imgData.nom);
+
+                const block = document.createElement('div');
+                block.className = 'album-image-block';
+
+                const name = document.createElement('div');
+                name.className = 'image-name';
+                name.textContent = imgData.nom;
+
+                const dRectangle = document.createElement('div');
+                dRectangle.className = 'image-A album-D';
+
+                versionsD[imgData.nom].forEach(dImg => {
+                    const line = document.createElement('div');
+                    line.className = 'album-D-line';
+
+                    const img = document.createElement('img');
+                    img.src = dImg.path;
+                    img.title = dImg.id;
+
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-placeholder';
+
+                    const obtenu = persoMap[dImg.id];
+
+                    if (obtenu === '1') {
+                        placeholder.textContent = 'Acquis ✓';
+                        placeholder.style.color = '#6aff6a';
+                    } else {
+                        placeholder.textContent = 'Manquant ✕';
+                        placeholder.style.color = '#ff6a6a';
+                    }
+
+                    line.appendChild(img);
+                    line.appendChild(placeholder);
+
+                    dRectangle.appendChild(line);
+                });
+
+                block.appendChild(name);
+                block.appendChild(dRectangle);
+                imagesContainer.appendChild(block);
+
+                return;
+            }
+
+            // Dimensions A et B
             const block = document.createElement('div');
             block.className = 'album-image-block';
 
@@ -118,6 +181,7 @@ function renderAlbums(albums, persoMap) {
             placeholder.className = 'image-placeholder';
 
             const obtenu = persoMap[imgData.id];
+
             if (obtenu === '1') {
                 placeholder.textContent = 'Acquis ✓';
                 placeholder.style.color = '#6aff6a';
@@ -148,7 +212,6 @@ function renderAlbums(albums, persoMap) {
 function updateObtainedAlbumCounter(albums, persoMap) {
     const versions = {};
 
-    // Regrouper par version (Album + Nom)
     Object.entries(albums).forEach(([albumName, album]) => {
         album.images.forEach(img => {
             const versionKey = `${albumName}||${img.nom}`;
@@ -177,4 +240,3 @@ function updateObtainedAlbumCounter(albums, persoMap) {
             `Nombre d'albums obtenus : ${obtainedVersions} / ${totalVersions}`;
     }
 }
-
