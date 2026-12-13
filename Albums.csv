@@ -98,3 +98,6 @@ ID, Album, Chemin, Nom, Dimension
 97, "This&That", "./images/albums/28-2026-This_that/Couverture.jpg", "Couverture", "C"
 98, "This&That", "./images/albums/28-2026-This_that/Ver-This.jpg", "This", "B"
 99, "This&That", "./images/albums/28-2026-This_that/Ver-That.jpg", "That", "B"
+100, "This&That", "./images/albums/28-2026-This_that/Ver-Limited.jpg", "Limited", "B"
+101, "This&That", "./images/albums/29-2026-Suiatsu/Ver-A.jpg", "Limited A", "A"
+102, "This&That", "./images/albums/29-2026-Suiatsu/Ver-B.jpg", "Limited B", "B"
