@@ -164,7 +164,6 @@ async function tableBonus(parent, bonus) {
     const trh = document.createElement("tr");
 
     MEMBERS.forEach((m, i) => {
-        const th = document.createElement("th");
         th.textContent = m;
         th.appendChild(img(MEMBER_IMAGES[i], "member-icon"));
         trh.appendChild(th);
