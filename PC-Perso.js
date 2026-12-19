@@ -162,7 +162,6 @@ async function tableBonus(parent, bonus) {
     /* ===== THEAD ===== */
     const thead = document.createElement("thead");
     const trh = document.createElement("tr");
-    trh.appendChild(document.createElement("th"));
 
     MEMBERS.forEach((m, i) => {
         const th = document.createElement("th");
